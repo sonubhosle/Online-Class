@@ -4,6 +4,8 @@ import Hero from './Components/Hero'
 import Library from './Components/Library'
 import Feature from './Components/Features'
 import Status from './Components/Status'
+import WhyUs from './Components/WhyUs'
+import Process from './Components/Process'
 
 function App() {
   return (
@@ -13,6 +15,8 @@ function App() {
       <Library/>
       <Feature/>
       <Status/>
+      <WhyUs/>
+      <Process/>
     </div>
   )
 }

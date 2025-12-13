@@ -25,10 +25,10 @@ const Header = () => {
 
   // Helper for Mobile Link Styles
   const getMobileLinkStyle = (name) => {
-    const baseStyle = "block py-3 border-b border-teal-600 text-lg transition-colors px-3 rounded";
+    const baseStyle = "block py-3  text-lg transition-colors px-3 rounded";
     const activeStyle = activeTab === name 
-      ? "bg-orange-400 text-white border-transparent font-medium" 
-      : "hover:text-cyan-200";
+      ? "bg-orange-400 text-black border-transparent font-medium" 
+      : "hover:text-orange-400";
     
     return `${baseStyle} ${activeStyle}`;
   };
@@ -74,7 +74,7 @@ const Header = () => {
             <div className="relative group cursor-pointer h-full py-2" onClick={() => handleNavClick('Library')}>
               <span className={`flex items-center gap-1 ${getDesktopLinkStyle('Library')}`}>Library ▾</span>
               
-              <div className="absolute top-full -left-4 w-[400px] bg-white text-slate-700 shadow-xl rounded-b-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 z-50 ">
+              <div className="absolute top-full -left-4 w-100 bg-white text-slate-700 shadow-xl rounded-b-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 z-50 ">
                  <div className="grid grid-cols-2  text-sm font-normal">
                     <div className="flex flex-col">
                        <a href="#" className="text-sm font-medium hover:text-white hover:bg-orange-400 transition ease-in duration-300 px-4 py-2 block">Economics</a>
@@ -118,7 +118,7 @@ const Header = () => {
         </div>
 
         {/* Mobile Dropdown with Smooth Transition (Absolute Overlay) */}
-        <div className={`lg:hidden absolute top-full left-0 w-full bg-teal-700 border-t border-teal-600 shadow-xl overflow-hidden transition-all duration-500 ease-in-out z-50 ${isMenuOpen ? 'max-h-[90vh] opacity-100' : 'max-h-0 opacity-0'}`}>
+        <div className={`lg:hidden absolute top-full left-0 w-full bg-white  shadow-xl overflow-hidden transition-all duration-500 ease-in-out z-50 ${isMenuOpen ? 'max-h-[90vh] opacity-100' : 'max-h-0 opacity-0'}`}>
           <nav className="flex flex-col p-5 gap-2 overflow-y-auto max-h-[85vh]">
             <a href="#" onClick={() => handleNavClick('Home')} className={getMobileLinkStyle('Home')}>Home</a>
             <a href="#" onClick={() => handleNavClick('About')} className={getMobileLinkStyle('About')}>About</a>
@@ -127,18 +127,18 @@ const Header = () => {
             <a href="#" onClick={() => handleNavClick('Pricing')} className={getMobileLinkStyle('Pricing')}>Pricing</a>
             
             {/* Mobile Library Accordion */}
-            <div className="border-b border-teal-600">
+            <div className="">
               <button 
                 onClick={() => {
                   setIsMobileLibraryOpen(!isMobileLibraryOpen);
                   handleNavClick('Library');
                 }}
-                className={`flex justify-between items-center w-full py-3 hover:text-cyan-200 focus:outline-none text-lg px-3 rounded transition-colors ${activeTab === 'Library' ? 'bg-orange-400 text-white font-medium' : ''}`}
+                className={`flex justify-between items-center w-full py-3  focus:outline-none text-lg px-3 rounded transition-colors ${activeTab === 'Library' ? 'bg-orange-400 text-white font-medium' : ''}`}
               >
                 <span>Library</span>
                 <ChevronDown size={18} className={`transition-transform duration-300 ${isMobileLibraryOpen ? 'rotate-180' : ''}`} />
               </button>
-              <div className={`bg-teal-800/50 rounded overflow-hidden transition-all duration-300 ${isMobileLibraryOpen ? 'max-h-[800px] py-2 mb-2' : 'max-h-0'}`}>
+              <div className={`bg-gray-50 rounded overflow-hidden transition-all duration-300 ${isMobileLibraryOpen ? 'max-h-200 py-2 mb-2' : 'max-h-0'}`}>
                 <div className="grid grid-cols-1 gap-2 px-4 text-base text-teal-100">
                   <a href="#" className="block py-2 hover:text-white">Economics</a>
                   <a href="#" className="block py-2 hover:text-white">History</a>
