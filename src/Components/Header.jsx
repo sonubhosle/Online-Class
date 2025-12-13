@@ -27,28 +27,37 @@ const Header = () => {
   const getMobileLinkStyle = (name) => {
     const baseStyle = "block py-3  text-lg transition-colors px-3 rounded";
     const activeStyle = activeTab === name 
-      ? "bg-orange-400 text-black border-transparent font-medium" 
-      : "hover:text-orange-400";
+      ? "bg-orange-400 text-white border-transparent font-medium" 
+      : "hover:text-orange-400 ";
     
     return `${baseStyle} ${activeStyle}`;
   };
 
   return (
-    <header className="w-full sticky top-0 z-100">
+    <header className="w-full sticky top-0 z-40">
       {/* Top Black Bar */}
-      <div className="bg-black text-white py-2 px-5 text-xs md:text-sm flex justify-between items-center">
-        <div className="flex text-left flex-col  ">
-          <span className="text-yellow-400 ">★★★★★</span>
-          <span className='text-lg '>5 Star Rating</span>
-        </div>
-        <div className="hidden text-xl md:block font-medium">
-          Sign Up Today and Get a Free Class During Your First Week! 📢
-        </div>
-        <div className="flex text-left flex-col">
-          <span className="text-yellow-400">★★★★★</span>
-          <span className='text-lg'>5 Star Rating</span>
-        </div>
-      </div>
+  <div className="bg-black text-white py-2 px-3 flex items-center justify-between gap-2 text-xs md:text-sm">
+
+  {/* Left Rating */}
+  <div className="flex flex-col items-center leading-tight min-w-[70px]">
+    <span className="text-yellow-400 text-xl md:text-lg">★★★★★</span>
+    <span className="text-[10px] md:text-sm">5 Star Rating</span>
+  </div>
+
+  {/* Center Text */}
+  <div className="flex-1 text-center text-[10px] sm:text-xs md:text-base font-medium whitespace-nowrap overflow-hidden text-ellipsis">
+    Sign Up Today & Get a Free Class During Your First Week! 📢
+  </div>
+
+  {/* Right Rating */}
+  <div className="flex flex-col items-center leading-tight min-w-[70px]">
+    <span className="text-yellow-400 text-xl md:text-lg">★★★★★</span>
+    <span className="text-[10px] md:text-sm">5 Star Rating</span>
+  </div>
+
+</div>
+
+
 
       {/* Main Nav Bar */}
       <div className="bg-[#17c1f2] text-white shadow-lg relative z-50">
@@ -100,11 +109,13 @@ const Header = () => {
             <a href="#" onClick={() => handleNavClick('Blog')} className={getDesktopLinkStyle('Blog')}>Blog</a>
             <a href="#" onClick={() => handleNavClick('Contact')} className={getDesktopLinkStyle('Contact')}>Contact</a>
             <a href="#" onClick={() => handleNavClick('Enroll Now')} className={getDesktopLinkStyle('Enroll Now')}>Enroll Now</a>
-      
+       <button className="bg-orange-400 text-white px-6 py-2.5 rounded   shadow-md">
+              Get A Quote
+            </button>
           </nav>
    
           {/* Mobile Menu Toggle */}
-         <div className="flex items-center gap-4">
+         <div className="flex items-center gap-4 lg:hidden p-2">
             <button 
             className="lg:hidden p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -118,7 +129,7 @@ const Header = () => {
         </div>
 
         {/* Mobile Dropdown with Smooth Transition (Absolute Overlay) */}
-        <div className={`lg:hidden absolute top-full left-0 w-full bg-white  shadow-xl overflow-hidden transition-all duration-500 ease-in-out z-50 ${isMenuOpen ? 'max-h-[90vh] opacity-100' : 'max-h-0 opacity-0'}`}>
+        <div className={`lg:hidden absolute top-full left-0 w-full bg-white text-gray-600  shadow-xl overflow-hidden transition-all duration-500 ease-in-out z-50 ${isMenuOpen ? 'max-h-[90vh] opacity-100' : 'max-h-0 opacity-0'}`}>
           <nav className="flex flex-col p-5 gap-2 overflow-y-auto max-h-[85vh]">
             <a href="#" onClick={() => handleNavClick('Home')} className={getMobileLinkStyle('Home')}>Home</a>
             <a href="#" onClick={() => handleNavClick('About')} className={getMobileLinkStyle('About')}>About</a>
@@ -135,25 +146,25 @@ const Header = () => {
                 }}
                 className={`flex justify-between items-center w-full py-3  focus:outline-none text-lg px-3 rounded transition-colors ${activeTab === 'Library' ? 'bg-orange-400 text-white font-medium' : ''}`}
               >
-                <span>Library</span>
+                <span >Library</span>
                 <ChevronDown size={18} className={`transition-transform duration-300 ${isMobileLibraryOpen ? 'rotate-180' : ''}`} />
               </button>
               <div className={`bg-gray-50 rounded overflow-hidden transition-all duration-300 ${isMobileLibraryOpen ? 'max-h-200 py-2 mb-2' : 'max-h-0'}`}>
-                <div className="grid grid-cols-1 gap-2 px-4 text-base text-teal-100">
-                  <a href="#" className="block py-2 hover:text-white">Economics</a>
-                  <a href="#" className="block py-2 hover:text-white">History</a>
-                  <a href="#" className="block py-2 hover:text-white">Marketing</a>
-                  <a href="#" className="block py-2 hover:text-white">Philosophy</a>
-                  <a href="#" className="block py-2 hover:text-white">Political Science</a>
-                  <a href="#" className="block py-2 hover:text-white">Science</a>
-                  <a href="#" className="block py-2 hover:text-white">Spanish</a>
-                  <a href="#" className="block py-2 hover:text-white">Statistics</a>
-                  <a href="#" className="block py-2 hover:text-white">Management</a>
-                  <a href="#" className="block py-2 hover:text-white">Operation Management</a>
-                  <a href="#" className="block py-2 hover:text-white">Physics</a>
-                  <a href="#" className="block py-2 hover:text-white">Psychology</a>
-                  <a href="#" className="block py-2 hover:text-white">Sociology</a>
-                </div>
+                <div className="grid grid-cols-1 gap-2 px-4 text-base text-gray-600">
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Economics</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">History</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Marketing</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Philosophy</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Political Science</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Science</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Spanish</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Statistics</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Management</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Operation Management</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Physics</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Psychology</a>
+                  <a href="#" className="block py-2 text-gray-600 hover:text-orange-400">Sociology</a>
+                  </div>
               </div>
             </div>
 
@@ -161,9 +172,6 @@ const Header = () => {
             <a href="#" onClick={() => handleNavClick('Contact')} className={getMobileLinkStyle('Contact')}>Contact</a>
             <a href="#" onClick={() => handleNavClick('Enroll Now')} className={getMobileLinkStyle('Enroll Now')}>Enroll Now</a>
             
-            <button className="bg-secondary hover:bg-orange-700 text-white py-4 rounded font-bold w-full mt-4 text-lg shadow-md">
-              Get A Quote
-            </button>
           </nav>
         </div>
       </div>
